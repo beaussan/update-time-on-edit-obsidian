@@ -189,7 +189,7 @@ export default class UpdateTimeOnSavePlugin extends Plugin {
             return;
           }
 
-          if (!frontmatter[createdKey]) {
+          if (triggerSource === 'bulk' || !frontmatter[createdKey]) {
             if (!this.shouldIgnoreCreated(file.path)) {
               frontmatter[createdKey] = this.formatDate(cTime);
             }
